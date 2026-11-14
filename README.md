@@ -25,9 +25,13 @@ To install the programs onto your PATH:
 unpin install shadow
 ```
 
-`unpin install shadow` creates the `login`, `passwd`, `su`, `useradd`, and 30 other commands (full list: `unpin info shadow`).
+`unpin install shadow` creates the `login`, `passwd`, `useradd`, and 30 other commands (full list: `unpin info shadow`). `su` would shadow the system's, so `unpin install` asks before creating it (`--yes` agrees; with no terminal it is left out).
 
-`lastlog` is not included, and PAM is not supported.
+The programs are installed without setuid: the ones that switch user or write to `/etc` (`su`, `passwd`, `useradd`, …) work only when run as root.
+
+**Not included:**
+- PAM: there is no static PAM library, so nixpkgs builds this static shadow without it too.
+- `lastlog`: upstream leaves it off by default, and nixpkgs does not install it.
 
 ## Man pages
 
