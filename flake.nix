@@ -99,17 +99,6 @@
           postInstall = ''
             rm -rf "$out/share/man/man3"
           '';
-          # libxcrypt's <crypt.h> tags its prototypes with `__THROW`, defined
-          # in <sys/cdefs.h> only under `defined(__GNUC__) && !__cplusplus`.
-          # Under the engine's clang the toolchain's embedded musl cdefs.h
-          # leaves `__THROW` empty for shadow's TUs, so the bare `__THROW;`
-          # after each `crypt(...)` declarator is parsed as a stray statement
-          # ("expected function body after function declarator"). Define it to
-          # the nothrow attribute (its GCC value) so the declarations parse.
-          # Harmless for the other (util-linux-style) headers that already use
-          # the macro.
-          NIX_CFLAGS_COMPILE = (old.NIX_CFLAGS_COMPILE or "")
-            + " -D__THROW=__attribute__((__nothrow__))";
         });
     };
 }
